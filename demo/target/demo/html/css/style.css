@@ -1,0 +1,57 @@
+        /* CSS 주석 처리 */
+        /* 전체 선택자 : 웹 문서 전체에 대한 설정을 위해서 사용하는 선택자 */
+
+        * {
+
+        }
+        
+        table {
+            /* border-collapse 속성 : 기본은 separate, collapse (하나로 합침) */
+            border-collapse:collapse;
+            /* 외곽선의 두께 */
+            border-style: solid;
+            /* border 의 스타일 : dashed (.--.--.--.--) dotted (.........)*/
+            /* border-width: 3px;
+            border-style: solid;
+            border-color: black; */
+            border: 3px solid gray; /* <- 이렇게 편하게 쓸수 있다. */
+            width: 80%; /* 창조절에도 표가 같이 조절된다. */
+            text-align: center;
+        }
+
+
+        /* td 가운데 정렬 처리 */
+        td { /* parent */
+            height:  24px; /* tr 높이 설정 */
+            font-size: 14px; /* 글자 크기 */
+            
+        }
+
+        /* 해당 요소위에 마우스가 올라왔을때의 동작이다.  */
+        tr:hover {
+            color:white;
+            font-weight: bold;
+            background-color: aqua;
+            cursor:pointer;
+        }
+
+        /* th : tr의 자식 */
+        th { /* child */ /* color등은 부모 hr의 영향을 받는다. */
+            height: 25px;
+            font-size: 16px; /* 16px가 적용된다. 부모의 14px가 아니고 */
+            background-color: burlywood;
+        }
+
+        /* id 선택자는 요소의 id 값 앞에 #을 붙혀서 사용 */
+        #id {width: 15%;}
+        #name {width: 10;}
+        #major {width: 25%}
+        #email {width: 50%;}
+
+        /* class 선택자 : 이 선택자는 요소의 클래스 명 앞에 . 을 붙혀서 사용한다. */
+        .odd {
+            background-color: beige;
+        }
+
+    /* 선택자 우선 순위 (내림차순) : id 가 가장 높다. id > class > tag > *(전체) 
+    */

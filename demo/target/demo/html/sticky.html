@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>CSS Sticky 예제</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: sans-serif;
+            line-height: 1.6;
+        }
+
+        /* 상단 헤더: 스크롤하면 위로 사라짐 */
+        header {
+            height: 200px;
+            background-color: #f4f4f4;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+        }
+
+        /* ⭐ 핵심: Sticky 메뉴바 */
+        .sticky-navbar {
+            position: -webkit-sticky; /* 사파리 브라우저 지원 */
+            position: sticky;         /* 필수: 스티키 선언 */
+            top: 0;                   /* 필수: 화면 맨 위(0)에 닿으면 고정 */
+            
+            background-color: #ffcc00; /* 눈에 띄는 노란색 */
+            padding: 15px 0;
+            text-align: center;
+            font-weight: bold;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            z-index: 1000;            /* 다른 컨텐츠보다 위에 보이게 함 */
+        }
+
+        nav a {
+            margin: 0 20px;
+            text-decoration: none;
+            color: #333;
+        }
+
+        /* 본문 내용: 스크롤을 만들기 위해 길게 설정 */
+        section {
+            padding: 50px;
+            height: 1500px; /* 스크롤바 생성용 */
+            background: linear-gradient(white, #e2e2e2);
+        }
+
+        .notice {
+            background: #fff3cd;
+            padding: 15px;
+            border-left: 5px solid #ffeeba;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>나의 웹사이트</h1>
+        <p>아래로 스크롤 해보세요. 메뉴바가 따라옵니다!</p>
+    </header>
+
+    <nav class="sticky-navbar">
+        <a href="#">홈</a>
+        <a href="#">서비스소개</a>
+        <a href="#">포트폴리오</a>
+        <a href="#">문의하기</a>
+    </nav>
+
+    <section>
+        <div class="notice">
+            <strong>💡 관전 포인트:</strong> <br>
+            스크롤을 내리면 상단 제목(Header)은 사라지지만, <br>
+            노란색 메뉴바는 화면 맨 위에 딱 붙어서 계속 보입니다.
+        </div>
+        
+        <h2>본문 내용 시작</h2>
+        <p>이곳은 본문입니다. 내용을 채우기 위해 공간을 많이 만들었습니다.</p>
+        <p>계속 내려보세요...</p>
+        <div style="margin-top: 500px;">중간 지점입니다. 메뉴바는 여전히 위에 있나요?</div>
+        <div style="margin-top: 500px;">끝 지점입니다!</div>
+    </section>
+
+</body>
+</html>

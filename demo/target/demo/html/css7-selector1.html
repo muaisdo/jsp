@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width-device-width, initial-scale=1.0">
+    <title>인접 선택자</title>
+    <style>
+        body {
+            font-size: 0.7rem;
+        }
+        article {
+            border: 1px solid brown;
+            margin: 10px 0px;  /* 위아래, 좌우 */
+        }
+        .main {
+            background-color: gainsboro;
+        }
+        /* 인접 선택자 */
+        article h1+section {
+            color:blueviolet;
+        }
+        /* 적용안됨 (바로 아래(다음 태그)가 아니기 때문) */
+        section p+h2 {
+            color: cadetblue;
+        }
+        section p+p {
+            color: cadetblue;
+        }
+
+        h1+section+section h2 {
+            color: chartreuse;
+            text-decoration: underline;
+        }
+        /* 형제 자매 선택자 */
+        /* article ~ article 는 artice 다음에 같은 위치에 있는 article */
+        /* 두번째의 article을 선택을 하는 것 즉, article에 이전에 있는 article을  */
+        /* 찾는 것이다. */
+        article~article h2 {
+            color: white;
+            background-color: coral;
+            padding: 5px;
+        }
+
+
+    </style>
+</head>
+<body>
+    <article>
+        <h1>본문 제목</h1>
+        <section>
+            <h2>소제목 1</h2>
+            <p>section 내용 1</p>
+            <p>section 내용 2</p>
+        </section>
+        <section>
+            <h2>소제목 2</h2>
+            <p>section 내용 2</p>
+            <p>section 내용 2-1</p>
+        </section>
+        <section>
+            <h2>소제목 3</h2>
+            <p>section 내용 3</p>
+        </section>
+    </article>
+ 
+    <article>
+        <h1>두번째 본문 제목</h1>
+        <section>
+            <h2>소제목 1</h2>
+            <p>section 내용 1</p>
+        </section>
+        <section>
+            <h2>소제목 2</h2>
+            <p>section 내용 2</p>
+        </section>
+        <section>
+            <h2>소제목 3</h2>
+            <p>section 내용 3</p>
+        </section>
+    </article>
+        <div class="main">
+        <section>
+            <h2>여기가 메인</h2>
+            <p>메인 section 내용</p>
+        </section>
+    </div>
+    <article>
+        <h1>세번째 본문 제목</h1>
+        <section>
+            <h2>소제목 1</h2>
+            <p>section 내용 1</p>
+        </section>
+        <section>
+            <h2>소제목 2</h2>
+            <p>section 내용 2</p>
+        </section>
+        <section>
+            <h2>소제목 3</h2>
+            <p>section 내용 3</p>
+        </section>
+    </article>
+</body>
+</html>

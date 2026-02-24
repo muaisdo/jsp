@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="utf-8">
+    <title>display 속성</title>
+    <style>
+       /* CSS display 속성은  */
+       /* 웹 상에서 태그를 표시하는 방법을 결정 */
+       /* inline 방식, block 방식 */
+       /* 하지만 display 속성은 기본 표시 방법은 다른 방법을 제시하고, 표시함 */
+
+       /* display 속성값
+          1. inline 
+          2. block
+          3. inline-block : 두방식 혼합
+          4. none : 화면에 출력하지 않겠다.
+       */
+
+
+       ul {
+          list-style: none;
+       }
+       .block1 li, /* , 로 여러개 지정도 가능하다 */ /* li 태그도 블럭태그이다. */
+       .inline1 li{ /* li 태그 들만  바꾸기 */ /* 선택자안에 또 선택자에서 선택하는 것 */
+          border: 1px solid red; /* .block1 li li li -> 이것도 가능하다 */
+          padding: 3px;
+       }
+       /* .inline1 li에 display 설정 */
+       .inline1 li {
+          /* display: inline; */ /* 블럭태그를 인라인 처럼 되게 한다. */
+          display: inline-block; /* 옆으로 붙는다. */
+       }
+
+       .box1, .box2 {
+          width: 150px;
+          height: 50px;
+          border: 1px solid red;
+          display : inline-block; /* 옆으로 붙는다. */
+       }
+
+       p.blocktext strong {
+          color: rebeccapurple;  
+          display: block; /* block 해당 라인을 독차지 */
+       }
+       .box2, .box1 {
+        display: none;  /* 내용을 안 보이게 한다. jsp에서 제어할 때 사용 */
+       }
+    </style>
+</head>
+
+<body>
+    <ul class="block1">
+        <li>디스플레이 속성 block </li>
+        <li>디스플레이 속성 block</li>
+        <li>디스플레이 속성 block </li>
+    </ul>
+    <ul class="inline1">
+        <li>inline-block</li>
+        <li>inline-block</li>
+        <li>inline-block</li>
+    </ul>
+
+    <div class="box1"></div> 
+    <div class="box2"></div>
+
+    <p class="blocktext">
+        텍스트
+        <strong>여기는 두꺼운글자 </strong> 적용됩니다.
+    </p>
+    <p>
+        텍스트
+        <strong>여기는 두꺼운글자 </strong> 적용됩니다.
+    </p>
+</body>
+
+</html>

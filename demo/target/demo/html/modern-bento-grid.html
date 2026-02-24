@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>베토 그리드 실무 패턴</title>
+    <style>
+        /* 기본 스타일링 */
+        body {
+            background-color: #f3f4f6;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            font-family: 'Pretendard', sans-serif;
+        }
+
+        .container-wrapper {
+            width: 100%;
+            max-width: 600px;
+            padding: 20px;
+        }
+
+        /* [4] 베토 그리드 실무 패턴 */
+        .bento-grid-container {
+            display: grid !important;
+            grid-template-columns: repeat(5, 1fr) !important;
+            grid-template-rows: repeat(2, 120px) !important;
+            gap: 15px !important;
+        }
+
+        .bento-grid-container > div {
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 1.1rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            transition: transform 0.2s ease;
+        }
+
+        .bento-grid-container > div:hover {
+            transform: scale(1.02);
+        }
+
+        /* 각 카드별 설정 */
+        .bento-1 { 
+            grid-column: span 2; 
+            grid-row: span 2; 
+            background: #3b82f6; /* 메인 블루 */
+        } 
+        
+        .bento-2 { 
+            grid-column: span 2; 
+            background: #8b5cf6; /* 퍼플 */
+        } 
+        
+        .bento-3 { 
+            background: #10b981 !important; /* 그린 */
+        }
+        
+        .bento-4 { 
+            background: #f59e0b !important; /* 오렌지 */
+        }
+        .bento-5 { 
+            background: #f59e0b !important; /* 오렌지 */
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container-wrapper">
+        <div class="bento-grid-container">
+            <div class="bento-1">큰 카드 (2x2)</div>
+            <div class="bento-2">가로 카드 (2x1)</div>
+            <div class="bento-3">작은 카드 1</div>
+            <div class="bento-4">작은 카드 2</div>
+            <div class="bento-5">작은 카드 3</div>
+        </div>
+    </div>
+
+</body>
+</html>

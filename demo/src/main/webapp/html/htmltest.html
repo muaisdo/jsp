@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>HTML 태그 연습장</title>
+    <style>
+        /* 가독성을 위한 간단한 스타일 */
+        body { font-family: sans-serif; line-height: 1.6; padding: 20px; }
+        section { border: 1px solid #ccc; padding: 15px; margin-bottom: 20px; border-radius: 8px; }
+        table, th, td { border: 1px solid black; border-collapse: collapse; padding: 10px; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>메인 제목 (H1)</h1>
+        <p>이것은 <strong>문단(Paragraph)</strong> 태그입니다. <em>강조(Emphasis)</em>도 가능합니다.</p>
+    </header>
+
+    <section>
+        <h2>학습 목록</h2>
+        <ul>
+            <li>순서 없는 목록 1</li>
+            <li>순서 없는 목록 2</li>
+        </ul>
+        <ol>
+            <li>순서 있는 목록 1</li>
+            <li>순서 있는 목록 2</li>
+        </ol>
+    </section>
+
+    <section>
+        <h2>멀티미디어 및 링크</h2>
+        <a href="https://www.google.com" target="_blank">구글로 이동 (새 탭)</a>
+        <br><br>
+        <img src="https://via.placeholder.com/150" alt="샘플 이미지">
+    </section>
+
+    <section>
+        <h2>데이터 표</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>항목</th>
+                    <th>상태</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Payara Server</td>
+                    <td>실행 중</td>
+                </tr>
+                <tr>
+                    <td>Tomcat</td>
+                    <td>중지됨</td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
+
+    <section>
+        <h2>사용자 입력</h2>
+        <form>
+            <label for="name">이름:</label>
+            <input type="text" id="name" placeholder="이름을 입력하세요">
+            <br><br>
+            <label>좋아하는 색상:</label>
+            <input type="radio" name="color" value="red"> 빨강
+            <input type="radio" name="color" value="blue"> 파랑
+            <br><br>
+            <label>관심 분야:</label>
+            <input type="checkbox"> Java
+            <input type="checkbox"> HTML
+            <br><br>
+            <button type="button" onclick="alert('반갑습니다!')">확인 버튼</button>
+        </form>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 JSP 학습 페이지</p>
+    </footer>
+
+</body>
+</html>

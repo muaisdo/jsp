@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML5 Media 작업</title>
+</head>
+<body>
+    <!-- 멀티 미디어 작업 - 영상, 음성, 이미지 및 기타 다양한 미디어 작업 -->
+    <!-- 비디오 포맷 : MPEG(.mpg,mpeg), AVI(.avi), WMV(wmv), Quick Time(.mov), RealVideo, Flash(.swf,flv), Ogg(.ogg), WebM(.webm) -->
+    <!-- MPEG4(.mp4) -->
+    <!-- HTML5 기본적으로 지원하는 포맷 : MP4, WEBM, OGG 만 가능하다. 나머지는 임벨리드해야 한다. -->
+    <!-- Video -->
+    <h2>Video 1 </h2>
+    <video width="320" height="240" controls autoplay muted> 
+        <source src="/demo/video/mov_bbb.mp4" type="video/mp4"> <!-- 1 -->
+        <source src="/demo/video/mov_bbb.ogv" type="video/ogg"> <!-- 2 -->
+        브라우저가 video태그를 지원하지 않는 상황입니다.   <!-- 3 -->
+    </video> <br>
+
+    <h2>Video 2</h2>
+    <video width="320" height="240" controls autoplay muted> 
+        <source src="/demo/video/mov_bbb.mp4" type="video/mp4"> <!-- 1 -->
+        <source src="/demo/video/mov_bbb.ogv" type="video/ogg"> <!-- 2 -->
+        브라우저가 video태그를 지원하지 않는 상황입니다.   <!-- 3 -->
+
+    </video> <br>
+    <h2>Video 3</h2>
+    <video width="320" height="240" controls autoplay muted> 
+        <source src="/demo/video/mov_bbb.mp4" type="video/mp4"> <!-- 1 -->
+        <source src="/demo/video/mov_bbb.ogv" type="video/ogg"> <!-- 2 -->
+        브라우저가 video태그를 지원하지 않는 상황입니다.   <!-- 3 -->
+    </video> <br>
+    
+    <h2>Video 4</h2>
+    <video width="320" height="240" controls autoplay muted> 
+        <source src="video/mov_bbb.mp4" type="video/mp4"> <!-- 1 -->
+        <source src="video/mov_bbb.ogv" type="video/ogg"> <!-- 2 -->
+        브라우저가 video태그를 지원하지 않는 상황입니다.   <!-- 3 -->
+    </video> <br>
+    <hr>
+    <h2>Audio !</h2>
+    <audio controls autoplay>
+        <source src="audio/horse.mp3" type="audio/mpeg">
+        <source src="audio/horse.ogv" type="audio/ogg">
+        audio태그를 당신의 브라우저는 지원안됨
+
+    </audio>
+    <h2>plug-ins: 브라우저에서 확장해서 지원하는 기능</h2>
+    <!-- Object 태그 -->
+    <object width="100%" height="100%" data="web/snippet.html"></object>
+    <object width="100%" height="100%" data="video/mov_bbb.mp4"></object>
+        
+</body>
+</html>

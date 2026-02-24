@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <!-- viewport : 반응형 브라우저 설정, 원하는 장비에 따라 조절 -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>flexbox 실습</title>
+    <style>
+        /* box-sizing start */
+        .div1 {
+            width: 300px;
+            height: 100px;
+            border: 1px solid blue;
+        }
+        .div2 {
+            width: 300px;
+            height: 100px;
+            border: 1px solid red;
+            padding: 50px; /*  padding : content와 border의 사이 */
+            /* padding 만 적용해도 box 크기가 커짐 */
+        }
+        .div3 {
+            width: 300px;
+            height: 100px;
+            border: 1px solid blue;
+            box-sizing: border-box;
+        }
+        .div4 {
+            width: 300px;
+            height: 100px;
+            border: 1px solid red;
+            padding: 50px; /*  padding : content와 border의 사이 */
+            box-sizing: border-box;
+        }
+ 
+        /* box-sizing end */
+
+        /* flex-box1 start */
+        /* flex-box는 위차와 정렬에 대한 content 처리 */
+        .container, .container1, .container2 , .container3, .container4,
+        .container10, .container11, .container12, .container13, .container14,
+        .container20, .container21, .container22, .container23, .container24 {
+            /* flex-box 는 display가 flex인 상황에서 작업*/
+            display: flex;
+            border-bottom: 1px solid #ffcc00;
+            background-color: #6699ff;
+            padding: 1em;
+            color: white;
+        }
+ 
+        .container30, .container31, .container32, .container33, .container34,
+        .container40, .container41, .container42, .container43, .container44 {
+            /* flex-box 는 display가 flex인 상황에서 작업*/
+            display: flex;
+            border-bottom: 1px solid #ffcc00;
+            background-color: #6699ff;
+            padding: 1em;
+            color: white;
+            height: 300px;
+        }
+
+        h2 {
+            color: red;
+        }
+
+        h2 b {
+            color: black;
+        }
+
+        /* flex-box1 end  */
+
+        .container1 {
+            /* column 부분을 block처럼 처리한다. */
+            flex-direction: column;
+        }
+
+        .container2 {
+            /* column과 비슷한데 쌓는 순서가 역전되어 있음 */
+            flex-direction: column-reverse;
+        }
+
+        .container3 {
+            /* row가 기본 속성 */
+            flex-direction: row;
+        }
+
+        .container4 {
+            /* column과 비슷한데 쌓는 순서가 역전되어 있음 */
+            flex-direction: row-reverse;
+        }
+
+        .container10 {
+            flex-wrap: wrap;
+        }
+        .container11 {
+            flex-wrap: nowrap;
+        }
+        .container12 {
+            flex-wrap: wrap-reverse;
+        }
+        .container13 {
+            flex-wrap: row;
+        }
+        .container14 {
+            flex-wrap: row-reverse;
+        }
+
+        /* flex-box2: flex-wrap, flex-flow start */
+
+
+        /* flex-box2: flex-wrap, flex-flow end */
+        
+        .box1, .box2, .box3, .box4 {
+            padding: 2em;
+            margin: 0.5em;
+            background-color: white;
+            color: black;
+        }
+
+        hr {
+            height: 10px;
+            background-attachment: #ccc;
+            border: none;
+        }
+
+        .container20 {
+            justify-content: flex-start;
+        }
+        .container21 {
+            justify-content: center;
+        }
+        .container22 {
+            justify-content: flex-end;
+
+        }
+        .container23 {
+            justify-content: space-around;
+        }
+        .container24 {
+            justify-content: space-between;
+        }
+
+        /* alien test */
+        .container30 {
+            align-items: flex-start;
+        }
+        .container31 {
+            align-items: center;
+        }
+        .container32 {
+            align-items: end;
+        }
+        .container33 {
+            align-items: baseline;
+        }
+        .container34 {
+            align-items: stretch;
+        }
+
+        /* alien test */
+        /* justify-content 는 인라인 기준이다. 
+           align-content는 수직이 기준이다. 
+           flex-wrap : wrap을 써야 된다.  */
+        .container40 {
+            flex-wrap: wrap;
+            align-content: flex-start;
+        }
+        .container41 {
+            flex-wrap: wrap;
+            align-content: center;
+        }
+        .container42 {
+            flex-wrap: wrap;
+            align-content: flex-end;
+        }
+        .container43 {
+            flex-wrap: wrap;
+            align-content: space-around;
+        }
+        .container44 {
+            flex-wrap: wrap;
+            align-content: space-between;
+        }
+ /* flex-box6 start :  */
+            .container50,
+            .container51,
+            .container52,
+            .container53,
+            .container54 {
+                display: flex;
+                border-bottom: 1px solid #ffcc00;
+                background-color: #6699ff;
+                padding: 1em;
+                height: 120px;
+                color: #fff;
+                margin-bottom: 30px;
+                align-items: center;
+            }
+
+             /* order : box의 순서가 변경됩니다. 숫자에 따라서 정렬*/
+            .container50 .box1 { order: 3; }
+            .container50 .box2 { order: 1; }
+            .container50 .box3 { order: 4; }
+            .container50 .box4 { order: 2; }
+
+            /* flex-grow : box2가 다른 것에 비해서 2배 더 넓어집니다. */
+            .container51 .box1 { flex-grow: 1; }
+            .container51 .box2 { flex-grow: 2; }
+            .container51 .box3 { flex-grow: 1; }
+            .container51 .box4 { flex-grow: 1; }
+
+            /* flex-shrink : box2가 가장 많이 줄어듭니다. 
+             : flex-item 요소의 크기가 flex-container 요소보다 클 때  flex-shrink 속성을 사용
+              설정된 숫자 갑에 따라서 flex-container 요소 내부에서 flex-item 요소의 크기가 축소됨.
+              음수는 허용되지 않아요. 
+            */
+            .container52 .box1,
+            .container52 .box2,
+            .container52 .box3,
+            .container52 .box4 {
+                width: 200px;
+            }
+
+            .container52 .box2 {
+                flex-shrink: 3;
+            }
+
+            /* flex-basis : 각 박스의 기본 너비가 다르게 적용(flex-item의 초기 크기 지정) */
+            .container53 .box1 { flex-basis: 100px; }
+            .container53 .box2 { flex-basis: 200px; }
+            .container53 .box3 { flex-basis: 150px; }
+            .container53 .box4 { flex-basis: 80px; }
+
+            /* align-self : box2는 가운데, box4는 아래에 정렬 
+                        align-items는 좌우 값을 가지지 않아요. 
+            */
+            .container54 {
+                align-items: flex-start;
+            }
+
+            .container54 .box2 {
+                align-self: center;
+            }
+
+            .container54 .box4 {
+                align-self: flex-end;
+            }
+
+            /* flex-box6 end */
+
+    </style>
+</head>
+<body>
+    <div>
+        <h1>box-sizing</h1>
+        <h2>box-sizing 적용하기 전</h2>
+        <div class="div1">
+            이 div 는 더 작습니다. (너비는 300px, 높이는 100px)
+        </div>
+        <br>
+        <div class="div2">
+            이 div 는 더 큽니다. (너비는 300px, 높이는 100px)
+        </div>
+
+        <h2>box-sizing 적용후</h2>
+        
+        <div class="div3">
+            이 div 는 더 작습니다. (너비는 300px, 높이는 100px)
+        </div>
+        <br>
+        <div class="div4">
+            이 div 는 더 큽니다. (너비는 300px, 높이는 100px)
+        </div>
+    </div>
+    <!-- flex-direction : flex 컨테이너 내에 있는 item(context)을 배치할때 
+     사용할 주축 및 방향을 지정하는 속성 -->
+     <!-- flex-item 한줄배치 또는 영역내 분할 배치 -->
+    <div class="flex-wrap-flow">
+        <h2>기본 값: 
+            <b>container는 하늘색 1, 2, 3은 항목(item);</b>
+        </h2>
+        <div class="container">
+            <div class="box1">box1</div>
+            <div class="box2">box2</div>
+            <div class="box3">box3</div>
+            <div class="box4">box4</div>
+        </div>
+        <h2>기본 값: 
+            <b>column;</b>
+        </h2>
+        <div class="container1">
+            <div class="box1">box1</div>
+            <div class="box2">box2</div>
+            <div class="box3">box3</div>
+            <div class="box4">box4</div>
+        </div>
+        <h2>기본 값: 
+            <b>column-reverse</b>
+        </h2>
+        <div class="container2">
+            <div class="box1">box1</div>
+            <div class="box2">box2</div>
+            <div class="box3">box3</div>
+            <div class="box4">box4</div>
+        </div>
+        <h2>기본 값: 
+            <b>row;</b>
+        </h2>
+        <div class="container3">
+            <div class="box1">box1</div>
+            <div class="box2">box2</div>
+            <div class="box3">box3</div>
+            <div class="box4">box4</div>
+        </div>
+        <h2>기본 값: 
+            <b>row-reverse;</b>
+        </h2>
+        <div class="container4">
+            <div class="box1">box1</div>
+            <div class="box2">box2</div>
+            <div class="box3">box3</div>
+            <div class="box4">box4</div>
+        </div>
+
+    </div>
+    <h1>flex-direction</h1>
+    <div class="flex-direction">
+        <h2>기본 값: 
+            <b>wrap;</b>
+        </h2>
+        <div class="container10">
+            <div class="box1">box1</div>
+            <div class="box2">box2</div>
+            <div class="box3">box3</div>
+            <div class="box4">box4</div>
+        </div>
+        <h2>기본 값: 
+            <b>nowrap;</b>
+        </h2>
+        <div class="container11">
+            <div class="box1">box1</div>
+            <div class="box2">box2</div>
+            <div class="box3">box3</div>
+            <div class="box4">box4</div>
+        </div>
+        <h2>기본 값: 
+            <b>wrap-reverse</b>
+        </h2>
+        <div class="container12">
+            <div class="box1">box1</div>
+            <div class="box2">box2</div>
+            <div class="box3">box3</div>
+            <div class="box4">box4</div>
+        </div>
+        <h2>기본 값: 
+            <b>row;</b>
+        </h2>
+        <div class="container13">
+            <div class="box1">box1</div>
+            <div class="box2">box2</div>
+            <div class="box3">box3</div>
+            <div class="box4">box4</div>
+        </div>
+        <h2>기본 값: 
+            <b>row-warp-reverse;</b>
+        </h2>
+        <div class="container14">
+            <div class="box1">box1</div>
+            <div class="box2">box2</div>
+            <div class="box3">box3</div>
+            <div class="box4">box4</div>
+        </div>
+
+    </div>
+    <h1>justify-content</h1>
+    <!-- 브라우저가 콘텐츠 항목 사이에 주변의 공간을 플렉스 컨테이너에서 
+         main-axis 또는 그리드에서 인라인 축을 기준으로 어떻게 정렬할지 정의 -->
+
+    <div class="justify-content">
+        <h2>기본 값: 
+            <b>flex-start;</b>
+        </h2>
+        <div class="container20">
+            <div class="box1">box1</div>
+            <div class="box2">box2</div>
+            <div class="box3">box3</div>
+            <div class="box4">box4</div>
+        </div>
+        <h2>기본 값: 
+            <b>center;</b>
+        </h2>
+        <div class="container21">
+            <div class="box1">box1</div>
+            <div class="box2">box2</div>
+            <div class="box3">box3</div>
+            <div class="box4">box4</div>
+        </div>
+        <h2>기본 값: 
+            <b>flex-end</b>
+        </h2>
+        <div class="container22">
+            <div class="box1">box1</div>
+            <div class="box2">box2</div>
+            <div class="box3">box3</div>
+            <div class="box4">box4</div>
+        </div>
+        <h2>기본 값: 
+            <b>space-around;</b>
+        </h2>
+        <div class="container23">
+            <div class="box1">box1</div>
+            <div class="box2">box2</div>
+            <div class="box3">box3</div>
+            <div class="box4">box4</div>
+        </div>
+        <h2>기본 값: 
+            <b>space-between;</b>
+        </h2>
+        <div class="container24">
+            <div class="box1">box1</div>
+            <div class="box2">box2</div>
+            <div class="box3">box3</div>
+            <div class="box4">box4</div>
+        </div>
+
+    </div>
+    <h1>align-item</h1>
+    <div class="align-item">
+        <h2>기본 값: 
+            <b>flex-start;</b>
+        </h2>
+        <div class="container30">
+            <div class="box1">box1</div>
+            <div class="box2">box2</div>
+            <div class="box3">box3</div>
+            <div class="box4">box4</div>
+        </div>
+        <h2>기본 값: 
+            <b>stretch;</b>
+        </h2>
+        <div class="container31">
+            <div class="box1">box1</div>
+            <div class="box2">box2</div>
+            <div class="box3">box3</div>
+            <div class="box4">box4</div>
+        </div>
+        <h2>기본 값: 
+            <b>end</b>
+        </h2>
+        <div class="container32">
+            <div class="box1">box1</div>
+            <div class="box2">box2</div>
+            <div class="box3">box3</div>
+            <div class="box4">box4</div>
+        </div>
+        <h2>기본 값: 
+            <b>baseline;</b>
+        </h2>
+        <div class="container33">
+            <div class="box1">box1</div>
+            <div class="box2">box2</div>
+            <div class="box3">box3</div>
+            <div class="box4">box4</div>
+        </div>
+        <h2>기본 값: 
+            <b>stretch;</b>
+        </h2>
+        <div class="container34">
+            <div class="box1">box1</div>
+            <div class="box2">box2</div>
+            <div class="box3">box3</div>
+            <div class="box4">box4</div>
+        </div>
+
+    </div>
+    <h1>align-content</h1>
+    <div class="alien-content">
+        <h2>기본 값: 
+            <b>flex-start;</b>
+        </h2>
+        <div class="container40">
+            <div class="box1">box1</div>
+            <div class="box2">box2</div>
+            <div class="box3">box3</div>
+            <div class="box4">box4</div>
+        </div>
+        <h2>기본 값: 
+            <b>center;</b>
+        </h2>
+        <div class="container41">
+            <div class="box1">box1</div>
+            <div class="box2">box2</div>
+            <div class="box3">box3</div>
+            <div class="box4">box4</div>
+        </div>
+        <h2>기본 값: 
+            <b>flex-end</b>
+        </h2>
+        <div class="container42">
+            <div class="box1">box1</div>
+            <div class="box2">box2</div>
+            <div class="box3">box3</div>
+            <div class="box4">box4</div>
+        </div>
+        <h2>기본 값: 
+            <b>space-around;</b>
+        </h2>
+        <div class="container43">
+            <div class="box1">box1</div>
+            <div class="box2">box2</div>
+            <div class="box3">box3</div>
+            <div class="box4">box4</div>
+        </div>
+        <h2>기본 값: 
+            <b>space-between;</b>
+        </h2>
+        <div class="container44">
+            <div class="box1">box1</div>
+            <div class="box2">box2</div>
+            <div class="box3">box3</div>
+            <div class="box4">box4</div>
+        </div>
+
+    </div>
+    <hr>
+        <div>
+            <h2> order: 순서를 바꿀수 있다.
+            </h2>
+            <div class="container50">
+                <div class="box1">box1</div>
+                <div class="box2">box2</div>
+                <div class="box3">box3</div>
+                <div class="box4">box4</div>
+            </div>
+
+            <h2> flex-grow: 어느 한부분만 늘린다.
+
+            </h2>
+            <div class="container51">
+                <div class="box1">box1</div>
+                <div class="box2">box2</div>
+                <div class="box3">box3</div>
+                <div class="box4">box4</div>
+            </div>
+            <h2> flex-shrink: 어느 한부분만 줄인다.
+        
+            </h2>
+            <div class="container52">
+                <div class="box1">box1</div>
+                <div class="box2">box2</div>
+                <div class="box3">box3</div>
+                <div class="box4">box4</div>
+            </div>
+            <h2> flex-basis:
+                
+            </h2>
+            <div class="container53">
+                <div class="box1">box1</div>
+                <div class="box2">box2</div>
+                <div class="box3">box3</div>
+                <div class="box4">box4</div>
+            </div>
+            <h2> align-self:
+                <b>center;</b>
+            </h2>
+            <div class="container54">
+                <div class="box1">box1</div>
+                <div class="box2">box2</div>
+                <div class="box3">box3</div>
+                <div class="box4">box4</div>
+            </div>
+        </div>
+</body>
+</html>
